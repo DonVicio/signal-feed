@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Feed — Curated IA, Design Systems & Accessibility</title>
+  <link rel="stylesheet" href="./assets/css/main.css" />
+</head>
+<body>
+  <a href="#main-feed" class="skip-link">Skip to curated feed</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Signal Feed</h1>
+        <p class="subtitle">Human-curated, AI-triaged insights on Design Systems, Accessibility &amp; Agentic IA.</p>
+      </div>
+      <div class="density-control" role="group" aria-label="Reading density mode">
+        <button type="button" class="toggle-btn" id="density-toggle" aria-pressed="false">
+          Deep Dive Mode: Off
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-feed" class="container">
+    <!-- Filter & Search Controls -->
+    <section class="controls-bar" aria-label="Filter curated content">
+      <div class="search-group">
+        <label for="search-input" class="visually-hidden">Search titles, authors, or takeaways</label>
+        <input type="search" id="search-input" placeholder="Search topics, authors, or quotes..." />
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filter by topic" id="topic-filters">
+        <button type="button" class="pill active" data-topic="all" aria-pressed="true">All Topics</button>
+        <button type="button" class="pill" data-topic="must-read" aria-pressed="false">★ Must-Reads</button>
+        <button type="button" class="pill" data-topic="saved" aria-pressed="false">Saved (<span id="saved-count">0</span>)</button>
+      </div>
+    </section>
+
+    <!-- Live Status Announcement for Screen Readers -->
+    <p id="results-status" class="results-status" aria-live="polite"></p>
+
+    <!-- Feed Container -->
+    <section class="feed-grid" id="feed-container" aria-label="Curated articles">
+      <!-- Cards injected via app.js -->
+    </section>
+  </main>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

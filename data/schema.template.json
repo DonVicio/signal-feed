@@ -1,0 +1,42 @@
+{
+  "_comment": "Copy the object below (excluding this _comment line) into the `entries` array in data/articles.json and update `last_updated`.",
+  "id": "art-2026-003",
+  "url": "https://example.com/article-url",
+  "title": "Concise, descriptive title of the article",
+  "author": {
+    "name": "Author Full Name",
+    "handle": "@author_handle",
+    "platform": "Blog | Substack | Newsletter | Medium",
+    "is_featured_author": false
+  },
+  "dates": {
+    "published": "YYYY-MM-DD",
+    "curated": "YYYY-MM-DD"
+  },
+  "taxonomy": {
+    "primary_topic": "Agentic Design | Information Architecture | Design Systems | Accessibility",
+    "tags": [
+      "Tag One",
+      "Tag Two"
+    ],
+    "content_type": "Article | Guide | Paper | Video",
+    "estimated_read_mins": 5
+  },
+  "triage": {
+    "signal_score": 4,
+    "must_read": false,
+    "shelf_life": "Evergreen | Timely",
+    "verdict_one_liner": "One-sentence verdict explaining the core value of this piece."
+  },
+  "ai_synthesis": {
+    "summary": "2-3 sentence synthesis of the core argument and approach.",
+    "key_extracts": [
+      "Memorable quote or key takeaway from the source."
+    ],
+    "why_it_matters": "Why this matters for our team and practice."
+  },
+  "curation_meta": {
+    "curated_by": "Your Name",
+    "curator_note": "Optional personal note or reading pointer for teammates."
+  }
+}

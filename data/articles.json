@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-05T15:00:00Z",
+  "entries": [
+    {
+      "id": "art-2026-001",
+      "url": "https://example.com/agentic-design-systems",
+      "title": "Tokens Are Not Enough: Preparing Design Systems for AI Agents",
+      "author": {
+        "name": "Elena Vance",
+        "handle": "@elenavance",
+        "platform": "Substack",
+        "is_featured_author": true
+      },
+      "dates": {
+        "published": "2026-11-18",
+        "curated": "2026-12-05"
+      },
+      "taxonomy": {
+        "primary_topic": "Agentic Design",
+        "tags": ["Design Systems", "IA", "Tokens", "WCAG"],
+        "content_type": "Article",
+        "estimated_read_mins": 8
+      },
+      "triage": {
+        "signal_score": 5,
+        "must_read": true,
+        "shelf_life": "Evergreen",
+        "verdict_one_liner": "Essential framework for structuring semantic metadata so AI agents can navigate UI components reliably."
+      },
+      "ai_synthesis": {
+        "summary": "Explains why visual design tokens fail when autonomous agents parse interfaces, proposing a three-layer semantic intent layer alongside standard ARIA attributes.",
+        "key_extracts": [
+          "Agents do not see padding or hex codes; they read intent, state boundaries, and action consequences.",
+          "An AI-ready design system treats documentation as machine-readable context, not just human guidelines."
+        ],
+        "why_it_matters": "Directly bridges WCAG semantic HTML practices with the new requirements of agentic UI orchestration."
+      },
+      "curation_meta": {
+        "curated_by": "Alex",
+        "curator_note": "Read section 3 carefully—great model for how we structure our own component docs."
+      }
+    },
+    {
+      "id": "art-2026-002",
+      "url": "https://example.com/ia-for-llms",
+      "title": "Information Architecture Is the Missing Layer in Agentic Workflows",
+      "author": {
+        "name": "Marcus Chen",
+        "handle": "@mchen_ia",
+        "platform": "Blog",
+        "is_featured_author": false
+      },
+      "dates": {
+        "published": "2026-10-04",
+        "curated": "2026-12-05"
+      },
+      "taxonomy": {
+        "primary_topic": "Information Architecture",
+        "tags": ["IA", "Taxonomies", "Context Engineering"],
+        "content_type": "Article",
+        "estimated_read_mins": 6
+      },
+      "triage": {
+        "signal_score": 4,
+        "must_read": false,
+        "shelf_life": "Evergreen",
+        "verdict_one_liner": "Shows how classic library science taxonomies dramatically reduce LLM hallucination rates."
+      },
+      "ai_synthesis": {
+        "summary": "Argues that flat vector databases fail without controlled vocabularies and explicit entity relationships. Demonstrates how lightweight JSON schemas outperform complex prompt engineering.",
+        "key_extracts": [
+          "Prompt engineering without Information Architecture is just decorating an unindexed warehouse."
+        ],
+        "why_it_matters": "Validates IA skills as a core architectural discipline for AI systems."
+      },
+      "curation_meta": {
+        "curated_by": "Sam",
+        "curator_note": "Great validation for why we built our JSON schema this way!"
+      }
+    }
+  ]
+}
