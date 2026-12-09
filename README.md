@@ -1,8 +1,8 @@
 # Signal Feed
 
-**Signal Feed** is a lightweight, dependency-free static web application for human-curated, AI-triaged insights on Design Systems, Accessibility, and Agentic Information Architecture.
+**Signal Feed** is a static web application for human-curated, AI-triaged insights on Design Systems, Accessibility, and Agentic Information Architecture.
 
-Built with vanilla HTML, CSS custom properties, and native ES Modules, it requires no build step and deploys directly to **GitHub Pages**.
+Built with **Vite**, **React**, **TypeScript**, **Tailwind CSS v4**, and **shadcn/ui (Zinc)**, and deployed automatically to **GitHub Pages** via GitHub Actions.
 
 ---
 
@@ -10,66 +10,81 @@ Built with vanilla HTML, CSS custom properties, and native ES Modules, it requir
 
 ```text
 .
+├── .github/workflows/
+│   └── deploy.yml               # GitHub Actions workflow to build & deploy to GitHub Pages
 ├── .gitignore
 ├── README.md
-├── index.html                   # Main entry point
-├── assets/
-│   ├── css/
-│   │   ├── tokens.css           # Design tokens (colors, spacing, radii, dark mode)
-│   │   └── main.css             # Layout, accessibility utilities, and component styles
-│   └── js/
-│       └── app.js               # State management, filtering, and DOM rendering
-└── data/
-    ├── articles.json            # Curated content database (schema v1.0)
-    └── schema.template.json     # Copy-paste entry template for new Pull Requests
+├── components.json              # shadcn/ui CLI configuration (Radix + Zinc)
+├── index.html                   # Vite entry HTML
+├── package.json
+├── vite.config.ts
+├── data/
+│   ├── articles.json            # Curated content database (schema v1.0)
+│   └── schema.template.json     # Copy-paste entry template for new Pull Requests
+└── src/
+    ├── index.css                # Tailwind CSS v4 + shadcn/ui Zinc OKLCH theme tokens
+    ├── main.tsx                 # React entry point
+    ├── App.tsx                  # Header, Deep Dive & Theme controls, state & filtering
+    ├── types/
+    │   └── article.ts           # TypeScript interfaces for articles.json
+    ├── lib/
+    │   └── utils.ts             # cn() class merging helper
+    └── components/
+        ├── ArticleCard.tsx      # Curated article card built on shadcn Card & Collapsible
+        ├── FeedControls.tsx     # Search input & accessible topic filter pills
+        └── ui/                  # Official shadcn/ui primitives (Button, Card, Badge, etc.)
 ```
 
 ---
 
 ## Local Development
 
-Because the app uses ES Modules (`<script type="module">`) and `fetch()` to read `./data/articles.json`, opening `index.html` directly via `file://` will be blocked by browser CORS policies. Serve the repository using any zero-install local static server:
-
-### Option 1: Node.js (`npx`, no install required)
-
 ```bash
-npx serve .
+npm install
+npm run dev
 ```
 
-### Option 2: Python (built-in on macOS/Linux)
+Open the local Vite URL (default [http://localhost:5173](http://localhost:5173)).
+
+### Adding More shadcn/ui Components
 
 ```bash
-python3 -m http.server 8000
+npx shadcn@latest add <component-name>
 ```
 
-Then open [http://localhost:8000](http://localhost:8000) in your browser.
+For example: `npx shadcn@latest add dialog tabs tooltip`.
 
-### Option 3: Editor Extension
+### Production Build Check
 
-Use an extension such as **Live Server** in VS Code to serve the workspace root.
+```bash
+npm run build
+npm run preview
+```
 
 ---
 
 ## Deploying to GitHub Pages
 
-All asset and data paths are relative (`./assets/...`, `./data/...`), so the app works at both root domains and repository subpaths:
+This repository includes `.github/workflows/deploy.yml`, which builds the Vite bundle and deploys `dist/` whenever changes are pushed or merged to `main`.
 
-1. Push the repository to GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
+To enable it in your GitHub repository:
+
+1. Go to **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions** (instead of *Deploy from a branch*).
+3. Merge this branch into `main`—GitHub Actions will automatically build and publish to `https://donvicio.github.io/signal-feed/`.
 
 ---
 
 ## How to Add a New Entry via Pull Request
 
-Team members contribute new curated items by appending an entry to the `entries` array in `data/articles.json` via a Pull Request.
+Team members contribute new curated items by adding an entry to the `entries` array in `data/articles.json` via a Pull Request.
 
 ### 1. Sync `main` and create a new branch
 
 ```bash
-git checkout main
+git switch main
 git pull origin main
-git checkout -b add/<short-article-slug>
+git switch -c content/add-<short-article-slug>
 ```
 
 ### 2. Copy the entry template
@@ -78,7 +93,7 @@ Open `data/schema.template.json` and copy the object structure (omitting the `_c
 
 ```json
 {
-  "id": "art-2026-003",
+  "id": "art-2026-004",
   "url": "https://example.com/article-url",
   "title": "Concise, descriptive title of the article",
   "author": {
@@ -88,8 +103,8 @@ Open `data/schema.template.json` and copy the object structure (omitting the `_c
     "is_featured_author": false
   },
   "dates": {
-    "published": "2026-12-08",
-    "curated": "2026-12-08"
+    "published": "2026-12-09",
+    "curated": "2026-12-09"
   },
   "taxonomy": {
     "primary_topic": "Agentic Design",
@@ -120,41 +135,27 @@ Open `data/schema.template.json` and copy the object structure (omitting the `_c
 ### 3. Add your entry to `data/articles.json`
 
 1. Paste the object at the **top** of the `entries` array in `data/articles.json` (newest first).
-2. Update the top-level `last_updated` ISO-8601 timestamp.
-3. Fill in each section:
+2. Pick a **single** value for `platform`, `primary_topic`, `content_type`, and `shelf_life`.
+3. Update the top-level `last_updated` ISO-8601 timestamp.
 
-| Section / Field | Type | Description |
-| --- | --- | --- |
-| `id` | `string` | Unique sequential ID (e.g. `art-2026-003`). |
-| `url` | `string` | Full canonical `https://` URL to the resource. |
-| `title` | `string` | Clear, concise title of the article. |
-| `author` | `object` | `name`, `handle`, `platform`, and `is_featured_author` (`boolean`). |
-| `dates` | `object` | `published` and `curated` dates in `YYYY-MM-DD` format. |
-| `taxonomy` | `object` | `primary_topic`, `tags` (`string[]`), `content_type`, and `estimated_read_mins` (`number`). |
-| `triage` | `object` | `signal_score` (`1`–`5`), `must_read` (`boolean`), `shelf_life`, and `verdict_one_liner`. |
-| `ai_synthesis` | `object` | `summary`, `key_extracts` (`string[]`), and `why_it_matters`. |
-| `curation_meta` | `object` | `curated_by` and optional `curator_note`. |
-
-### 4. Validate JSON and preview locally
-
-Verify that `data/articles.json` is valid JSON (no trailing commas or syntax errors):
+### 4. Validate JSON & build locally
 
 ```bash
 node -e 'JSON.parse(require("fs").readFileSync("data/articles.json", "utf8")); console.log("Valid JSON");'
+npm run build
 ```
-
-Start a local server (e.g. `npx serve .` or VS Code Live Server) and verify your entry renders cleanly, filters by topic, and expands in Deep Dive Mode.
 
 ### 5. Commit, push, and open a Pull Request
 
 ```bash
 git add data/articles.json
 git commit -m "content: add <short title>"
-git push -u origin add/<short-article-slug>
+git push -u origin content/add-<short-article-slug>
 ```
 
-Open a Pull Request against `main` on GitHub and confirm:
+Open a Pull Request targeting `main` and confirm:
 
-- [ ] `data/articles.json` passes JSON validation and `last_updated` is updated.
+- [ ] `data/articles.json` is valid JSON and `last_updated` is updated.
 - [ ] The `id` is unique and the URL is not a duplicate.
-- [ ] The entry renders properly in the local preview (including Deep Dive Mode and topic filtering).
+- [ ] `primary_topic`, `platform`, `content_type`, and `shelf_life` each use a single value.
+- [ ] `npm run build` succeeds and the card renders cleanly in `npm run dev`.

@@ -7,5 +7,6 @@ Thumbs.db
 # Editors
 .vscode/
 
-# Dependencies
+# Dependencies & Build Output
 node_modules/
+dist/
